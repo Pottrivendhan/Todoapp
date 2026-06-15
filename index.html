@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow v2</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">◈ TaskFlow <span class="version">v2</span></div>
+      <span class="badge" id="syncBadge">● Live</span>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" id="undoBtn" disabled>↩ Undo</button>
+      <span class="task-count" id="taskCount">0 remaining</span>
+    </div>
+  </header>
+
+  <!-- Reminder Banner -->
+  <div class="reminder-banner" id="reminderBanner" style="display:none">
+    <span class="reminder-icon">🔔</span>
+    <span id="reminderText"></span>
+    <button class="reminder-close" id="reminderClose">✕</button>
+  </div>
+
+  <!-- Add Task -->
+  <section class="add-section">
+    <div class="add-card">
+      <div class="add-row">
+        <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?" maxlength="200"/>
+        <button class="btn-add" id="addBtn">Add Task</button>
+      </div>
+      <div class="add-meta">
+        <div class="meta-group">
+          <label>Priority</label>
+          <select id="prioritySelect" class="meta-select">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </div>
+        <div class="meta-group">
+          <label>Due Date</label>
+          <input type="date" id="dueDateInput" class="meta-input"/>
+        </div>
+        <div class="meta-group tag-input-group">
+          <label>Tags</label>
+          <div class="tag-input-wrap">
+            <input type="text" id="tagInput" class="meta-input tag-text" placeholder="e.g. work, study"/>
+            <div id="tagSuggestions" class="tag-suggestions"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Tag preview -->
+      <div id="tagPreview" class="tag-preview"></div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="high">🔴 High</button>
+      <button class="filter-btn" data-filter="overdue">⚠ Overdue</button>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search tasks…"/>
+    </div>
+  </div>
+
+  <!-- Tag filter pills -->
+  <div id="tagFilterBar" class="tag-filter-bar"></div>
+
+  <!-- Task List -->
+  <main class="task-list" id="taskList">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">✦</div>
+      <p>No tasks yet. Add one above.</p>
+    </div>
+  </main>
+
+  <footer class="status-bar">
+    <span id="statusText">Ready</span>
+    <button class="btn-clear" id="clearCompletedBtn">Clear completed</button>
+  </footer>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>Edit Task</h3>
+    <input type="text" id="editInput" class="task-input" maxlength="200"/>
+    <div class="add-meta">
+      <div class="meta-group">
+        <label>Priority</label>
+        <select id="editPriority" class="meta-select">
+          <option value="low">🟢 Low</option>
+          <option value="medium">🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+      </div>
+      <div class="meta-group">
+        <label>Due Date</label>
+        <input type="date" id="editDueDate" class="meta-input"/>
+      </div>
+      <div class="meta-group tag-input-group">
+        <label>Tags</label>
+        <input type="text" id="editTagInput" class="meta-input tag-text" placeholder="e.g. work, study"/>
+      </div>
+    </div>
+    <div id="editTagPreview" class="tag-preview"></div>
+    <div class="modal-actions">
+      <button class="btn-add" id="saveEditBtn">Save</button>
+      <button class="btn-cancel" id="cancelEditBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reminder Modal -->
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal reminder-modal">
+    <div class="reminder-modal-icon">🔔</div>
+    <h3>Task Reminder</h3>
+    <p id="reminderModalText"></p>
+    <div class="modal-actions">
+      <button class="btn-add" id="reminderOkBtn">Got it!</button>
+      <button class="btn-cancel" id="reminderSnoozeBtn">Snooze 1hr</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
